@@ -1,20 +1,29 @@
 ﻿# Cochlear Implant Prototype Report
 
-University BA1 multidisciplinary project report about the design of a cochlear implant prototype.
+University BA1 multidisciplinary project report about the design of an optical-stimulation cochlear implant prototype.
 
-## Overview
+The project studies how a small internal implant can receive energy and information wirelessly, process a modulated signal, and contribute to auditory stimulation. This repository presents the cleaned report source and the compiled PDF.
 
-This project studies and documents the conception of an optical-stimulation cochlear implant prototype. It covers the physical principles, circuit design, demodulation strategy, yield/efficiency calculations, prototype construction, and group organization.
+## Project Overview
 
-## Main Topics
+The report follows the full reasoning process behind the prototype:
 
-- Cochlear implant context and requirements
-- Magnetic induction and wireless energy transfer
-- RLC circuit analysis and optimization
-- Signal modulation / demodulation
-- Prototype design and manufacturing
-- Coil winding, PCB/prototype pictures, and test results
-- Team organization and Belbin roles
+- Medical and engineering context of cochlear implants.
+- Magnetic induction for wireless energy and signal transfer.
+- RLC circuit analysis and resonance behavior.
+- Signal modulation and demodulation.
+- Practical yield/efficiency calculations.
+- Coil winding, PCB design, physical prototype, and enclosure work.
+- Team organization, SWOT analysis, and project-management reflection.
+
+## Technical Topics
+
+- Electromagnetic induction and Faraday's law.
+- Wireless energy transfer between external and internal coils.
+- RLC circuit modeling and optimization.
+- Envelope detection and demodulation.
+- Practical measurement of input/output power and efficiency.
+- Prototype assembly with PCB, coils, and mechanical support.
 
 ## Repository Contents
 
@@ -42,7 +51,17 @@ cochlear-implant-prototype-report/
 
 The compiled report is available at `docs/report.pdf`.
 
+The project guide is available at `docs/project-guide.pdf`.
+
 The LaTeX source is available in `report-source/`. To rebuild the report, open `report-source/main.tex` in Overleaf or a local LaTeX distribution and compile it from that directory.
+
+## Skills Demonstrated
+
+- Scientific and technical writing.
+- LaTeX report production.
+- Physics-based modeling and explanation.
+- Circuit reasoning and prototype documentation.
+- Group engineering project organization.
 
 ## Notes
 
