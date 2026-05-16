@@ -1,0 +1,1274 @@
+\documentclass{ULBreport}
+\usepackage{graphicx}
+\usepackage{matlab-prettifier}
+\graphicspath{ {./images/} }
+\usepackage{hyperref}
+\usepackage{ragged2e}
+
+\sceau{Accueil/sceauULB.jpg}
+
+\addbibresource{biblio.bib}
+
+\begin{document}
+
+\titleULB{
+	title={PROJET 2022-23 \\ Engin-Hearing },
+	course={TRAN-H101},
+	author={\textit{Etudiants :} \\ Djaouhra AMARA \\ Ernest CHAUFOUR \\ Oualid ELBOUSTYI \\ Anatole LECOMTE\\ Romane ROBA D'OLIVEIRA \\ Yannis SFAKIANAKIS \\ Gabriel SLANINA \\ Gedeon Sylvestre TCHUISSEU \\    },
+	date={2023},
+	teacher={ \textit{Superviseur :} \\ Dimitri GILIS \\ \textit{Lecteur :}\\ Olivier DEBEIR\\ \textit{Cheffe de projet :} \\ Jeanne SZPIRER},
+	logo={Accueil/logo-polytech.jpg},
+	manyAuthor}
+
+
+\section*{Abstract}
+
+La surdité et la perte auditive sont des problèmes graves touchant une part de la population loin d'être faible. Perdre de manière partielle ou totale l'usage d'un sens est extrêmement handicapant et nuit à la qualité de vie des personnes touchées. Grâce à certaines avancées technologiques, de plus en plus nombreux sont ceux pouvant retrouver l'ouïe, au moins en partie. Une de ces avancées est un dispositif auditif appelé implant cochléaire, et ce rapport a pour but d'en détailler la conception, ainsi que la création.\\
+
+Dans celui-ci, vous suivrez étape par étape les chemins qu'il a fallu emprunter pour parvenir au prototype final du projet. Ce rapport est scindé en deux parties principales : une première sur les recherches théoriques ayant été utiles pour démarrer la conception et comprendre les idées clées, et une seconde sur les tests pratiques ayant été effectués pour préciser les différents choix de la fabrication.\\
+
+Les recherches se tourneront d'abord vers le phénomène d'induction nécessaire au bon fonctionnement du dispositif pour faire circuler l'énergie et l'information du son reçu, suivi par la résolution et l'optimisation du circuit intérieur, pour terminer par la démodulation du signal contenant le son afin de le transmettre au porteur de l'implant.\\
+
+Sur base de ces recherches et de différents tests effectués en laboratoire, un prototype a été réalisé. Il fonctionne convenablement et répond aux critères du cahier des charges fourni lors de la demande du dispositif.
+
+
+
+
+
+%Vous le savez peut-être, la surdité et la perte auditive ne sont pas des  phénomènes isolés. Heureusement, avec l'avènement des nouvelles technologies, nombreux sont ceux qui ont trouvé ou retrouvé l'ouïe, de manière partielle ou totale.\\
+%Ce projet en est la preuve : il consiste à élaborer un implant cochléaire à stimulation optique qui aura pour but de restaurer (dans le meilleur des cas) plus de 80\% de l'audition.\\
+%\\
+%Dans ce rapport, vous suivrez étape par étape les chemins qu'il a fallu emprunter pour parvenir au prototype final du projet. Ce rapport est scindé en 2 sections. \\
+%\\ 
+%La première consiste à développer les recherches qui ont été utiles depuis le début du projet. Celles-ci sont réparties en 3 blocs: "Induction", "Circuit RLC"  et "Démodulation". Le premier sous-bloc s'intéresse aux méthodes physiques utilisées pour transmettre l'information et l'énergie. Le deuxième sous-bloc, "Circuit RLC" s'intéresse à la résolution du circuit afin de récupérer au mieux le signal modulé. Le troisième, la "Démodulation", est relatif à la récuperation du signal d'une onde qui a été modulée pour la démoduler et retrouver le signal d'origine. \\
+%\\
+%Les points suivants évoqueront pas à pas l'application de ces travaux de recherche pour développer un prototype permettant d'aider au mieux les malentendants. 
+
+\begin{center}
+    - Le présent rapport contient 8729 mots. - \\  \textbf{max entre 8000 et 10000 (20 à 30 pages)}
+\end{center}
+
+\chapter{Introduction}
+\section{Contexte}
+Dans le cadre de la formation en ingénierie civile à l’Ecole Polytechnique de Bruxelles en première année de bachelier, un projet multidisciplinaire à réaliser avec l’aide d’un tuteur et d’un superviseur en l’espace d’environ sept mois a  été soumis. Celui-ci consiste en l'élaboration d'un implant cochléaire pour les personnes malentendantes, voire sourdes.\\
+
+Ce projet a été mis en place pour répondre à une problématique qui touche 1 à 3 enfants sur 1000 naissant sourds et 1 enfant sur 1000 devenant sourd avant d'atteindre l'âge adulte. À l'âge de 65 ans, environ un tiers de la population souffre de perte auditive interne \cite{ecole_polytechnique_de_bruxelles_guide_neutral_link_2022}, ce qui correspond à une partie de la population assez importante.\\
+
+Ces personnes se tourneront dans un premier temps vers des appareils auditifs traditionnels. Ceux-ci reçoivent le son environnant et l'amplifient dans les oreilles d'une personne malentendante pour qu'elle puisse l'entendre au même niveau que les personnes dotées d'une audition normale. Cependant, lorsque la perte auditive ne cesse d'augmenter ou que cette dernière est présente depuis la naissance, l'appareil auditif traditionnel se retrouve inutile, ou en tout cas peu efficace. C'est pourquoi les étudiants en première année de bachelier en polytechnique ont eu pour mission de créer un autre dispositif, qui aiderait efficacement les malentendants. Ce dispositif est appelé implant cochléaire. En voici une image à la figure \ref{implant cochleaire photo}. 
+
+\begin{figure}[h]
+\centering
+\caption{Photo d'un implant cochléaire \cite{mudry_implant_2015}}
+\includegraphics[width=6cm, height= 4cm]{Introduction/Photo_implant.jpg}
+\label{implant cochleaire photo}
+\centering
+\end{figure}
+
+\section{Implant cochléaire à stimulation optique}
+
+Pour débuter, voici une définition d'un implant cochléaire : "il s'agit d'un dispositif médical électronique destiné à restaurer l'audition de personnes atteintes d'une perte d'audition sévère à profonde et qui comprennent difficilement la parole à l'aide de prothèses auditives."\cite{equipe_futura_science_definition_2001}\\
+Contrairement aux appareils auditifs traditionnels, l'implant cochléaire est un dispositif médical qui requiert une intervention chirurgicale. Il est composé de deux parties séparées : une externe, appelée sound processor, et une interne.\\ 
+Le sound processor a pour rôles de recevoir les sons environnants et de les moduler, de recevoir l'énergie nécessaire au bon fonctionnement du dispositif, avant d'envoyer à la partie interne l'information contenant le son ainsi que l'énergie. La partie interne va quant à elle démoduler (cf. \ref{Démodulation du signal})  le son, et stimuler le nerf auditif pour transmettre les informations.\\ 
+
+Il existe déjà des implants cochléaires depuis plusieurs années, qui stimulent le nerf à l'aide d'une électrode, pour transmettre le son à l'aide d'impulsions électriques. Ce projet est légèrement différent, car le dispositif créé stimulera le nerf à l'aide d'une LED, d'où le nom d'implant à stimulation optique. Utiliser une LED permet de fournir une meilleur capacité de transmission des ondes sonores, étant donné que la lumière peut être bien mieux confinée dans l'espace que le courant électrique. \cite{davoine_implant_2021}
+C'est pour installer la partie interne que l'intervention chirurgicale est requise.\\
+Cette intervention consiste à percer le crâne du patient pour directement introduire le dispositif dans sa cochlée. La cochlée est la zone de l'oreille interne la plus souvent endommagée chez les patients atteints de troubles auditifs, car c'est elle qui permet le transfert de l'information auditive au cerveau. \cite{noauthor_quel_2022} Le dispositif présenté tient son nom de cet organe (voir figure \ref{oreille}). 
+
+\begin{figure}[h]
+\caption{Schéma de l'oreil interne}
+\includegraphics[width=7cm, height= 4cm]{Introduction/FFB979FF-45E4-4C48-ADEB-0E87FB014BE4.png}
+\label{oreille}
+\centering
+\end{figure}
+
+\chapter{Recherches}
+Pour être la plus claire possible, la partie traitant des recherches est divisée selon le schéma de la figure \ref{implant schéma} : l'induction, le circuit RLC et la démodulation pour terminer. Ce rapport ne s'interesse qu'à la partie interne du prototype, le sound processor ayant été fourni en début de projet. 
+
+\begin{figure}[h]
+\caption{Schéma de l'implant \cite{ecole_polytechnique_de_bruxelles_guide_neutral_link_2022}}
+\includegraphics[width=9cm]{Introduction/Schéma_implant.png}
+\centering
+\label{implant schéma}
+\end{figure}
+
+\section{Induction}
+\label{Induction}
+\subsection{Qu'est ce que l'induction?}
+
+Voici une définition pour débuter : "L'induction est une transmission d'énergie électrique en énergie magnétique (avec un aimant/courant)". \cite{ccm_benchmark_group_induction_2021}
+
+\begin{figure}[h]
+\caption{Lignes de champ magnétique d'un aimant droit}
+\includegraphics[width=5cm]{Induction/lignes de champ.jpeg}
+\centering
+\label{lignes de champ}
+\end{figure}
+
+
+En d'autres mots, l'induction est un phénomène physique permettant de faire un transfert d'énergie à distance. Elle se base sur plusieurs principes physiques assez simples.\\ 
+Tout d'abord, il faut comprendre ce qu'est le flux magnétique. Le flux magnétique est caractérisé par la quantité de champ magnétique passant au travers d'une surface délimitée par un contour. Le champ magnétique créé par un aimant peut être représenté par plusieurs lignes, appelées lignes de champs (vous pouvez en voir un exemple à la figure \ref{lignes de champ}).
+Donc, plus il y a de lignes passant à travers la surface, plus le flux est grand. L'inclinaison de la surface a également une importance : lorsque la surface est perpendiculaire aux lignes, le flux est maximum, et il est nul lorsque la surface leur est parallèle. La formule suivante le résume :
+\begin{equation}
+    \Phi = \int_{S_C}\vec{B}.d\vec{S}
+\end{equation}
+
+Avec $\Phi$ le flux magnétique, $\vec{B}$ le vecteur champ magnétique, et $d\Vec{S}$ la différentielle du vecteur surface (dirigé dans le sens donné par convention, mais cela n'a pas d'importance dans la compréhension du phénomène). L'intégrale de surface se fait ici sur la surface appelée $S_C$, qui est la surface sous-tendue par le contour $C$. L'importance de l'inclinaison de la surface est traduite par le produit scalaire $\Vec{B}.d\Vec{S}$.\\
+Cependant, ce  n'est pas exactement le flux qui engendre l'induction, mais plutôt la variation du flux en fonction du temps. Lorsque l'on parle de l'induction, on parle en réalité de la création d'une tension induite dans le contour délimitant la surface. La loi de Faraday le résume ainsi :\\
+\begin{equation}
+    \mathcal{E} = - \frac{d\Phi}{dt}
+\end{equation}
+Où $\mathcal{E}$ est la tension électromotrice induite dans le contour de la surface. Le quotient $\frac{d\Phi}{dt}$ représente bien la variation du flux en fonction du temps. Le signe $-$ devant ce quotient provient du développement de la loi de Faraday, mais cela n'a pas beaucoup d'importance dans ce projet.\\
+L'animation de la figure \ref{animation flux}  permet de mieux visualiser.
+
+
+\begin{figure}[h]
+\caption{Animation sur l'induction \cite{dubson_gruneich_faradays_2022}}
+\includegraphics[width=11cm]{Induction/Animation_induction.jpg}
+\centering
+\label{animation flux}
+\end{figure}
+
+
+Dans cette animation, l'aimant (dessiné en bleu et rouge) se déplace à l'intérieur des spires (bobine brune). Lorsqu'il est en mouvement, l'ampoule s'allume, et lorsqu'il ne bouge plus, l'ampoule s'éteint. Ceci montre bien que la variation de flux magnétique crée un courant électrique induit, qui allume l'ampoule.\\
+
+Il est intéressant de noter que l'augmentation du nombre de spires favorise le phénomène d'induction. Augmenter le nombre de spires revient à avoir plusieurs fois la surface au lieu d'une seule fois, et a donc le même effet que de multiplier la taille de la surface. De même, augmenter la vitesse du mouvement de l'aimant a tendance à favoriser le phénomène d'induction, car cela revient à augmenter la variation du flux pour une même durée. De plus, tous les exemples précédents se basent sur un champ créé par un aimant, mais l'induction fonctionne tout autant avec n'importe quel élément produisant un champ magnétique.
+
+\subsection{Utilisation dans le projet}
+
+Comme expliqué précédemment, la partie interne de l'implant se trouve dans le corps du patient. Pour être alimentée en énergie, elle ne peut donc pas être reliée par un fil, et mettre une batterie dans la partie interne implique de changer celle-ci régulièrement, et donc de refaire l'opération régulièrement. Pour transmettre l'énergie nécessaire au bon fonctionnement de l'implant, l'induction est utilisée, car cela permet un transfert d'énergie à distance.
+Le phénomène d'induction possède également un autre avantage : elle permet de transmettre en un seul signal, à la fois l'énergie, et l'information du signal sonore reçu par le sound processor.
+\\
+
+Comme mentionné précédemment, le phénomène d'induction peut être créé par n'importe quel élément produisant un champ magnétique. Dans ce projet, cet élément est une bobine disposée en forme de solénoïde parcourue par un courant, qui se trouve dans le sound processor, donc la partie externe. La surface recevant le flux doit bien évidemment se trouver dans la partie interne, et est elle aussi une bobine en forme de solénoïde. Il est intéressant de noter que le champ magnétique créé par un solénoïde parcouru par un courant ressemble fortement à celui d'un aimant droit (voir la figure \ref{champ magnétique solénoïde}).
+\cite{haelterman_syllabus_2020}
+\\
+
+\begin{figure}[h]
+\caption{Lignes de champ d'un solénoïde}
+\includegraphics[width=6cm]{Induction/lignes champ sol.png}
+\centering
+\label{champ magnétique solénoïde}
+\legend{I = sens du courant\\ $\Vec{B}$ = vecteur champ magnétique}
+\end{figure}
+
+Le courant introduit dans la bobine primaire est un courant alternatif. En effet, pour créer le phénomène d'induction, il est nécessaire d'avoir une variation du flux magnétique, et avoir un courant alternatif dans la bobine primaire (dans le sound processor) va faire varier le sens du champ de manière répétée, et donc entraîner cette variation. Cette variation du champ ne sera évidemment pas constante, elle variera en fonction du son perçu par le sound processor, pour le transmettre à la partie interne. On parle bien de la variation de la variation du flux.
+
+
+
+
+%\subsection{Quel est le rôle des transformateurs?}
+%\cite{billc_fichiertransformer3d_2006}
+%Les transformateurs sont des systèmes électro-magnétiques - basés essentiellement sur le principe d'induction - agissant comme convertisseurs de tensions et d'intensités. Le système d'un transformateur fonctionne à partir de deux bobines munies chacune d'un nombre de tours (spires) différent. Pour convertir ces tensions, il aura besoin d'une source d'énergie électrique alternative. \\ 
+%\cite{billc_fichiertransformer3d_2006}
+%\begin{figure}
+    %\centering
+    %\includegraphics[width=10cm]{Induction/Transformateur.jpg}
+    %\caption{Schéma d'un transformateur parfait}
+    %\label{fig:my_label}
+%\end{figure}[h]
+
+%Les transformateurs seront bien utiles pour le calcul de rendement de notre circuit. 
+%Le schéma ci-dessus représente un transformateur parfait, fonctionnant avec un noyau de fer qui permet un rendement sans perte d'énergie. Dans le projet, les deux bobines ne sont pas liées par quoi que ce soit puisque l'une se trouve à l'extérieur du crâne et l'autre à l'intérieur. Cependant, grâce au principe d'induction, le transfert se réalise bien mais pas sans perte. Voilà pourquoi un des priorités sera de réduire ces pertes au maximum. Il faudra les calculer grâce à un calcul de rendement.
+%\cite{noauthor_transmission_2022}
+
+
+
+\section{Circuit RLC et résolution}
+
+Pour faire fonctionner convenablement ce dispositif, l'énergie est reçue par induction, comme expliqué précédemment. Dans le cahier des charges, il est demandé d'optimiser l'implant. Cela signifie que la qualité du son doit être la meilleure possible, et que la majorité de l'énergie reçue dans le primaire soit utilisée dans le secondaire, afin d'éviter au maximum les différentes pertes d'énergie. Pour cela, il faut se concentrer sur le circuit représentant l'ensemble de l'implant, contenant à la fois la partie interne et la partie externe. Ce circuit est schématisé à la figure \ref{schéma circuit donné}. 
+
+\begin{figure}[h]
+    \caption{Circuit RLC \cite{ecole_polytechnique_de_bruxelles_guide_neutral_link_2022}}
+    \includegraphics[width=14cm]{Circuit_RLC/Circuit_RLC_Guide.png}
+    \label{schéma circuit donné}
+    \centering
+        \legend{$M$ : inductance mutuelle\\
+        $C_1$ ($C_2$) : condensateur placé dans la partie interne (externe)\\
+        $R_1$ ($R_2$) : résistance de la bobine primaire (secondaire), située dans la partie interne (externe)\\
+        $L_1$ ($L_2$) : inductance de la bobine primaire (secondaire)\\
+        $R_C$ : résistance représentant la démodulation\\
+        $I_1$ ($I_2$) : intensité dans la partie interne (externe)}
+\end{figure}
+
+
+
+
+Pour pouvoir résoudre ce circuit, il a fallu utiliser la loi des mailles, qui dit que la somme (algébrique) des tensions le long d’une maille est nulle \cite{robert_syllabus_2018}. Voici deux formules prenant en compte la loi des mailles et se référant aux circuits primaire et secondaire : \cite{noauthor_lois_2006}
+
+\begin{minipage}{0.5\linewidth}
+\begin{align} 
+\label{2.3}
+V_{i} = V_{C_1} + V_{R_1}+V_{L_1} + M  \frac{dI_{2}}{dt}
+\end{align}
+\legend{$V_{i}$, $V_{C_1}$, $V_{R_1}$ et $V_{L_1}$ : les tensions initiale, aux bornes de $C_{1}$, de $R_1$ et de $L_1$ }
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+\label{2.4}
+0 = V_{C_2} + V_{R_2} + V_{RC} + V_{L_2} - M  \frac{dI_{1}}{dt} 
+\end{align}
+\legend{$V_{C_2}$, $V_{R_2}$, $V_{RC}$ et $V_{L_2}$ : les tensions aux bornes de $C_{2}$, de $R_2$, de $R_C$ et de $L_2$ }
+\end{minipage} 
+\\
+
+
+Ces formules sont dans le domaine temporel,
+%dont en voici une définition : "Le domaine temporel se rapporte à l'analyse de fonctions mathématiques ou de signaux physiques modélisant une variation quelconque au cours du temps. En domaine temporel, la valeur de la fonction ou du signal est connue, soit en quelques points discrets de la durée d'analyse, ou éventuellement, pour tous les nombres réels."\cite{noauthor_domaine_2022} \\
+cependant, pour pouvoir résoudre le circuit (cf. figure \ref{schéma circuit donné}) sans pour autant résoudre des équations différentielles trop compliquées, il faut passer par le domaine fréquentiel, et donc faire appel aux phaseurs.
+
+
+\subsection{Les phaseurs et le fréquentiel }
+
+Pour commencer, voici une définition du domaine fréquentiel : "Le domaine fréquentiel se rapporte à l'analyse de fonctions mathématiques ou de signaux physiques manifestant une fréquence.
+Alors qu'un graphe dans le domaine temporel présentera les variations dans l'allure d'un signal au cours du temps, un graphe dans le domaine fréquentiel montrera quelle proportion du signal appartient à telle ou telle bande de fréquence, parmi plusieurs bancs. Une représentation dans le domaine fréquentiel peut également inclure des informations sur le décalage de phase qui doit être appliqué à chaque sinusoïde afin de reconstruire le signal en domaine temporel." \cite{noauthor_domaine_2013}\\
+
+Pour pouvoir passer les formules \ref{2.3} et \ref{2.4} dans le domaine fréquentiel, il a fallu faire appel aux phaseurs.\\
+Les phaseurs sont des outils mathématiques utilisés pour simplifier des calculs et étudier le comportement d'un système dans le domaine fréquentiel \cite{ecole_polytechnique_de_bruxelles_fiches_2022}. Ils sont caractérisés par leur amplitude $x_0$ et leur phase $\phi$, dont l'illustration se trouve à la figure \ref{Phaseur dans un cercle}. 
+\begin{equation}
+    \underline{X} = x_0 e^{j \phi}
+\end{equation}
+Avec : \\
+$ \underline{X}$ : le phaseur \\
+$j$ : un nombre complexe tel que $j^{2}$ = $-1$
+
+\begin{figure}
+    \centering
+    \caption{Phaseur dans un cercle \cite{ecole_polytechnique_de_bruxelles_fiches_2022}}
+    \includegraphics[width=6cm]{Rendement/phaseurs.jpg}
+    \label{Phaseur dans un cercle}
+\end{figure} 
+
+Les phaseurs se développent comme suit :
+
+\begin{equation}
+    \frac{dx(t)}{dt} = \frac{d}{dt} Re [x_0 e^{j(\omega t + \phi)}] = \frac{d}{dt} Re [x_0 e^{j\phi} e^{j \omega t}] = \frac{d}{dt} Re [\underline{X} e^{j \omega t}] = Re [j \omega \underline{X} e^{j\omega t}]
+\end{equation}
+
+Au lieu d'avoir des équations différent compliquées à résoudre, lorsque l'on utilise les phaseurs, on se retrouve avec des exponentielles, qui ne varient donc pas avec l'ordre de la dérivée. Il n'y a que le coefficient devant l'exponentielle qui change, et ce de manière facile à prédire, selon la relation :
+\begin{equation}
+    \frac{d^{n}x(t)}{dt^n} =  Re [(j \omega)^{n} \underline{X} e^{j\omega t}]
+\end{equation}
+
+
+
+
+
+\subsection{Intensités dans le circuit et impédances}
+
+Afin de trouver les intensités du circuit, il faut utiliser les formules d'impédance.
+"L'impédance électrique mesure l'opposition d'un circuit électrique au passage d'un courant alternatif sinusoïdale. La définition d'impédance est une généralisation de la loi d'Ohm dans l'étude des circuits en courant alternatif."\cite{bernard__nodate} \\
+
+Après développement des équations \ref{2.3} et \ref{2.4}, on arrive aux formules :
+
+\begin{minipage}{0.5\linewidth}
+\begin{align} 
+\underline{V_{i}} = Z_{1} \underline{I_{1}} + jM\omega \underline{I_{2}} 
+\end{align}
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+0 = Z_{2}  \underline{I_{2}} - jM\omega \underline{I_{1}} 
+\end{align}
+\label{2.9}
+\end{minipage}
+
+Avec :\\
+$\omega$ : la pulsation (= $2 \pi f$ avec $f$ la fréquence) \\
+$Z_1$ et $Z_2$ les impédances du circuit primaire et secondaire dont voici les équations :
+
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+\label{2.7}
+Z_{1} = R_{1} + j(L_{1}\omega - \frac{1}{\omega C_{1}})
+\end{align}
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+\label{2.8}
+Z_{2} = R_{2} +R _{c} +j(L_{2}\omega - \frac{1}{\omega C_{2}})
+\end{align}
+\end{minipage}
+
+
+Un circuit RLC en série est dit en résonance lorsque les effets des réactances s'annulent, c'est à dire quand $X_{L} = X_{C}$ (avec $X_{C} = \frac{1}{j\omega c}$ et $X_{L}=j\omega L$). Les impédances des circuits primaire et secondaire sont donc à leur minimum lorsque :
+
+\begin{minipage}{0.5\linewidth}
+\begin{align} 
+\label{2.9}
+Z_{1} = R_{1} 
+\end{align}
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+\label{2.10}
+Z_{2} = R_{2} +R_{C} 
+\end{align}
+\end{minipage}
+\\
+
+Pour pouvoir optimiser le rendement il est nécessaire de maximiser l'intensité, il faut donc travailler à la résonance dont en voici la définition :
+"La résonance décrit un phénomène d'augmentation de l'amplitude qui se produit lorsque la fréquence d'une force périodique appliquée est égale ou proche d'une fréquence naturelle du système sur lequel elle agit." \cite{noauthor_resonance_2022}\\
+
+Elle se produit lorsqu'un système est capable de stocker et de transférer  de l'énergie entre deux ou plusieurs modes de stockage différents (tels que l'énergie cinétique et l'énergie potentielle dans le cas d'un pendule).\\
+La fréquence de résonance d’un circuit correspond à la fréquence d’une tension alternative qui génère le courant le plus élevé dans le circuit. \cite{noauthor_fiche_2022}\\ 
+
+Lorsque le circuit est à la résonance, le circuit devient alors purement résistif.
+
+%\begin{minipage}{0.5\linewidth}
+%\begin{align} 
+%\label{2.7}
+%Z_{1} = R_{1} + j(L_{1}\omega - \frac{1}{\omega C_{1}}) 
+%\end{align}
+%\end{minipage}
+%\hspace{0.5cm}
+%\begin{minipage}{0.5\linewidth}
+%\begin{align}
+%\label{2.8}
+%Z_{2} = R_{2} +R _{c} +j(L_{2}\omega - \frac{1}{\omega C_{2}})
+%\end{align}
+%\end{minipage}
+
+%Avec :\\
+%$Z_{1}$ et $Z_{2}$, les impédances respectives du premier et deuxième circuit\\
+%$R_{1}, R_{2}$ et $R_{C}$, les résistances du circuit (cf Figure 1.2)\\
+%$L_{1}$ et $L_{2}$, les inductances de chaque circuit (cf Figure 1.2)\\
+%$C_{1}$, $C_{2}$, les condensateurs de chaque circuit (cf Figure 1.2)\\
+%$\omega$, la vitesse angulaire, valant $2\pi$f, f étant la fréquence de l'onde porteuse)\\
+%j, équivalent de i, nombre complexe\\
+
+Après développement, voici les formules d'intensité des deux circuits :
+
+\begin{minipage}{0.5\linewidth}
+\begin{align} 
+\underline{I_{1}} = \frac{\underline{V_{i}}  Z_{2}}{Z_{1}  Z_{2} + M^{2}\omega^{2}}
+\end{align}
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+\underline{I_{2}} = \frac{jM\omega \underline{V_{i}}}{Z_{1}  Z_{2} + M^{2}\omega^{2}} 
+\end{align}
+\end{minipage}
+
+
+
+
+
+
+%Pour résoudre ce circuit il faut utiliser la loi des mailles qui dit que la tension aux bornes du générateur est égale à la somme des tensions aux bornes des différents dipôles qui sont sur la maille. L'impédance $Z$(la mesure de l'opposition totale d'un circuit au passage d'un courant alternatif) d'un circuit composé d'une résistance, d'une bobine et d'un condensateur est la combinaison de la résistance $R$,la réactance inductive $XL$ et la réactance capacitive $Xc$. Les calculs seront divisés en deux parties pour parler des deux circuits. La partie de gauche s'intéressera au premier circuit  et la partie de droite s'intéressera au deuxième circuit.\\
+
+
+%\begin{minipage}{0.5\linewidth}
+%Calcul de l'intensité ($I_{1}$) du circuit primaire :
+%\begin{align}
+%V_{i} = Z_{1}  I_{1} + jM\omega  I_{2}   \\
+%Z_{1} = R_{1} + X_{L} + X_{C}  \lvert X_{L} = j`\omega L \rvert X_{C} = \frac{1}{j\omega L}\\
+%Z_{1} = R_{1} + j(L_{1}\omega - \frac{1}{\omega C_{1}})\\
+%V_{i} = Z_{1}  I_{1} + \frac{M^{2}\omega ^{2}I_{1}}{Z_{2}}\\
+%V_{i} = (Z_{1} + \frac{M^{2}\omega^{2}}{Z_{2}})I_{1}  \\
+%I_{1} = \frac{V_{i}  Z_{2}}{Z_{1}  Z_{2} + M^{2}\omega^{2}}
+%\end{align}
+%\\
+%\end{minipage}
+%\hspace{0.5cm}
+%\begin{minipage}{0.5\linewidth}
+ %Calcul de l'intensité ($I_{2}$) du circuit secondaire :
+%\begin{align}
+%Z_{2} = R_{2} + R_{C} + X_{L2} + X_{C2} \\ 
+%Z_{2} = R_{2} + R_{C} + j(L_{2}\omega - \frac{1}{\omega C_{2}})\\
+%0 = Z_{2}  I_{2} - jM\omega I_{1}\\
+%I_{2} = \frac{jM\omega I_{1}}{Z_{2}} \\
+%I_{2} = \frac{jM\omega}{Z_{2}}  \frac{V_{i}  Z_{2}}{Z_{1}  Z_{2} + M^{2}\omega^{2}} \\
+%I_{2} = \frac{jM\omega V_{i}}{Z_{1}  Z_{2} + M^{2}\omega^{2}} 
+%\end{align}
+%\\
+%\end{minipage}
+
+
+%Avec :$V_{C_1}$ ,$V_{R_1}$, $V_{L_1}$  sont les tensions dans le circuit primaire
+      %$V_{C_2}$,$V_{R_2}$,$V_{L_2}$,$V_{R_C}$ sont les tensions dans le circuit secondaire \\
+% $V_{C_1}$ aux bornes du condensateur ,$V_{R_1}$ aux bornes de la résistance , $V_{L_1}$ aux bornes de la bobine,$V_{C_2}$ aux bornes du condensateur ,$V_{R_2}$ aux bornes de la résistance , $V_{L_2}$ aux bornes de la bobine , $V_{R_C}$ aux bornes de la Led ,(cf Figure 1.2)
+
+
+%\subsection{Surchauffe}
+%On peut calculer la surchauffe selon la formule suivante : \\
+%\begin{align}
+%W = RI^{2}t 
+%\end{align}
+
+%Avec :\\
+%W : L'énergie dissipée par effet joule sur une durée déterminée; \\
+%R : la résistance ; \\
+%I : intensité du courant ; \\
+%t : le temps durant lequel le courant circule ; \\
+%Grâce à la résolution des circuits 1 et 2 (Circuits RLC), les tensions et l'intensité de %courant ne sont désormais connues.
+
+\section{Rendement de puissance}
+
+
+Pour pouvoir trouver le meilleur rendement possible, il faut utiliser les formules d'impédances, c'est-à-dire les équations \ref{2.7} et \ref{2.8}. 
+
+%\begin{align}
+%Z_{1} = R_{1} + j(L_{1}\omega - \frac{1}{\omega C_{1}})\\
+%Z_{2} = R_{2} +R _{c} +j(L_{2}\omega - \frac{1}{\omega C_{2}})\\
+%\end{align}
+
+%Avec :\\
+%$Z_{1}$ et $Z_{2}$, les impédances respectives du premier et deuxième circuit\\
+%$R_{1}, R_{2}$ et $R_{C}$, les résistances du circuit (cf Figure 1.2)\\
+%$L_{1}$ et $L_{2}$, les inductances de chaque circuit (cf Figure 1.2)\\
+%$C_{1}$, $C_{2}$, les condensateurs de chaque circuit (cf Figure 1.2)\\
+%$\omega$, la vitesse angulaire, valant $2\pi$f, f étant la fréquence de l'onde porteuse)\\
+%j, équivalent de i, nombre complexe\\
+
+%Lorsque les éléments qui composent le circuit RLC vérifient les relations :
+
+%\begin{minipage}{0.5\linewidth}
+%\begin{align} 
+ %j L_{1}\omega - \frac{1}{j\omega C_{1}}=0
+%\end{align}
+%\end{minipage}
+%\hspace{0.5cm}
+%\begin{minipage}{0.5\linewidth}
+%\begin{align}
+% j L_{2}\omega - \frac{1}{j\omega C_{2}}=0 
+%\end{align}
+%\end{minipage}
+
+Vu que nous sommes à la résonance, les impédances des dipôles passent par leurs valeurs minimum, ce qui fait que les équations \ref{2.9} et \ref{2.10} sont vérifiées, les intensités deviennent alors maximales et ont pour amplitude : 
+
+\begin{minipage}{0.5\linewidth}
+\begin{align} 
+I_{1max} = \frac{V_{i}}{Z_{1}}=\frac{V_{i}}{R_{1}}
+\end{align}
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+I_{2max} = \frac{V_{i}}{Z_{2}}=\frac{V_{i}}{R_{2}+R_{c}}
+\end{align}
+\end{minipage}
+\\
+
+
+
+ 
+\subsection{Calcul des intensités qui seront utiles dans le calcul de puissance}
+D’après les équations du second circuit \ref{2.9}, on obtient :
+\begin{align}
+\underline{I_{2}} = \frac{\omega jM \underline{I_{1}}}{Z_{2}} =
+  \frac{\omega jM \underline{I_{1}}}{R_{2}+R_{c}}
+\end{align}
+Puisque le circuit est à la résonance et que les intensités sont maximales, on a :
+\begin{align}
+ I_{2max} = \frac{\omega jMI_{1max}}{R_{2}+R_{c}}
+\end{align}
+
+L'intensité efficace d'un courant alternatif est la valeur de l'intensité d'un courant continu qui produirait la même quantité de chaleur dans une même résistance. %Le courant efficace est parfois noté $I_{eff}$ mais le plus souvent simplement $I$. \cite{noauthor_courant_nodate}
+
+
+\begin{minipage}{0.5\linewidth}
+\begin{align} 
+I_{2max} = {\sqrt{2}}{I_{2eff}}
+\end{align}
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+ I_{1max} = {\sqrt{2}}{I_{1eff}}
+\end{align}
+\end{minipage}
+\\
+
+En remplaçant les deux valeurs des intensités maximales , on obtient:
+\begin{align}
+ I_{2eff} = \frac{\omega jMI_{1eff}}{R_{2}+R_{c}} 
+\end{align}
+
+
+\subsection{Expression de la valeur absolue de l'intensité  efficace du second circuit }
+
+Nous voulons trouver cette expression pour facilement l'utiliser dans le calcul de la puissance utile, car une des expressions de la puissance est :
+\begin{align}
+P=R(Z){\lvert I_{eff}^{2} \rvert}
+\end{align} 
+on a alors:
+\begin{align}
+\lvert I_{2eff}^{2}\rvert =\lvert\biggl(\frac{\omega jMI_{1eff}}{R_{2}+R_{c}}\biggr)^{2}\rvert=\lvert j^{2}\biggl(\frac{\omega MI_{1eff}}{R_{2}+R_{c}}\biggr)^{2}\rvert
+ \end{align}
+ Or : $j^{2}=-1$
+% \begin{align} \
+ % \lvert I_{2eff}^{2} \rvert = {\lvert -\biggl(\frac{\omega MI_{1eff}}{R_{2}+R_{c}}\biggr)^{2}\rvert}
+ %\end{align}
+%Donc :
+\begin{align}
+    \lvert I_{2eff}^{2} \rvert = \biggl(\frac{\omega MI_{1eff}}{R_{2}+R_{c}}\biggr)^{2}
+\end{align}
+\label{valeur de I2 eff}
+
+\subsection{Calculs des puissances et du rendement}
+
+
+
+La puissance utile est définie comme la puissance qui est fournie à la résistance ($R_C$) et c'est la puissance qui fournit l'énergie nécessaire pour qu'un appareil puisse fonctionner :
+
+
+ \begin{align}
+P_{u}=R_{c}{\lvert I_{2eff}^{2} \rvert}
+\end{align}
+Or, \ref{valeur de I2 eff} donne la valeur de $\lvert I_{2eff}^{2} \rvert$ :
+ \begin{align}
+P_{u}=R_{c}\biggl(\frac{\omega MI_{1eff}}{R_{2}+R_{c}}\biggr)^{2}
+\end{align}
+La puissance P fournie est la puissance introduite dans les deux circuits :
+\begin{align}
+P=R_{1}{I_{1eff}}^{2} + (R_{2}+R_{c})\biggl(\frac{\omega MI_{1eff}}{R_{2}+R_{c}}\biggr)^{2}
+\end{align}
+
+ le rendement est, par définition, le rapport entre la puissance utile
+consommée et la puissance fournie P :
+
+\begin{align}
+\eta = \frac{P_{u}}{P} =\frac{R_{c}\biggl(\frac{\omega MI_{1eff}}{R_{2}+R_{c}}\biggr)^{2}}{R_{1}{I_{1eff}}^{2} + (R_{2}+R_{c})\biggl(\frac{\omega MI_{1eff}}{R_{2}+R_{c}}\biggr)^{2}}
+\end{align}
+
+
+\begin{align}
+\eta = \frac{R_{C}\omega^{2}M^{2}}{(R_{2} + R_{C})(R_{1}(R_{2} + R_{C}) + \omega^{2}M^{2})}
+\end{align}
+Les variables avec lesquelles jouer pour optimiser le rendement sont le nombre de spires et le diamètre du fil. Optimiser le rendement revient à réduire au maximum la perte d'énergie dans le circuit et donc de le rendre plus efficace. En effet, un appareil ne permettant pas d'utiliser au mieux l'énergie fournie induit tout simplement une perte énergétique.\\
+
+Le rendement à chercher est le rendement énergétique (\(\eta\)), qui est défini comme le rapport entre la puissance en $R_C$ (cf. \ref{schéma circuit donné}) et la puissance délivrée à la bobine 1 (puissance électrique consommée) dont la perte résistive est 1. 
+
+
+\subsection{Rendement théorique, fonction de $N$}
+L'évolution des travaux et des expériences au Fablab conduits par tous les groupes impliqués a mené à une pénurie de fil de cuivre et en particulier de fil de 0,6 mm de diamètre. Les travaux ont été poursuivis en utilisant du fil de 0,4 mm d'épaisseur car considéré comme étant le choix le plus raisonnable. En effet une série de tests auxilliaires  sur les fils d'épaisseurs restantes (0,2 mm et 1,0 mm) les excluent, car ils sont soit trop encombrants ou pas assez performants d'un point de vue électromagnétique.\\
+
+L'épaisseur du fil étant éliminée comme facteur influençant le rendement, il reste le nombre de spires noté $N$ dont dépendent la résistance de la bobine notée $R$ et l'inductance mutuelle notée $M$, qui influencent directement le rendement de puissance. On en conclut donc que, par le biais de $R$ et de $M$, $N$ influence le rendement. Il est donc raisonnable de chercher une formule du rendement qui dépende de $N$ uniquement car cela permettra de cibler aisément la bobine théorique délivrant le meilleur rendement.\\
+
+Afin de trouver le rendement il faut d'abord parvenir à exprimer $R$ et $M$ en fonction de $N$. Mais, aucune formule purement théorique et adaptée au projet traité liant $R$ ou $M$ à $N$ n'a pu être trouvée. Nous avons donc pris la décision de passer par des mesures expérimentales au LR mètre avec des bobines allant de 20 à 65 spires à raison de 5 spires afin d'interpoler les lois correspondantes à $R$ et $M$.\\
+
+Les mesures ont permis d'établir des nuages de points portant $N$ en abscisse et $R$ ou $M$ en ordonnée. Notons qu'il a fallu rajouter ultérieurement le couple de points (0;0) pour chaque nuage pour refléter précisément l'évidence physique qu'il n'y a ni mutuelle ni résistance lorsque le nombre de spires vaut 0. Ces nuages de points ont permis d'extrapoler deux fonctions polynomiales qui permettent de trouver une valeur approchée théorique de $R$ et de $M$ pour n'importe quelle valeur de $N$. Pour cela, il a fallu écrire un bref code Matlab permettant de retrouver les régressions polynomiales des différentes bases de données. Pour les codes, voir en annexes aux figures \ref{code M^2(N)}.\\
+
+La régression polynomiale est une analyse de régression dans laquelle on modélise la relation entre les variables dépendantes et les variables indépendantes (aussi appelées respectivement variables expliquées et variables explicatives) dans le but d'établir un modèle de prédiction qui a la forme d'un polynôme.\cite{michel_regression_2020}La variable indépendante est celle que l'on peut contrôler et modifier à souhait au cours de l'expérience tandis que la variable dépendante est celle qui est mesurée et qui dépend de la variable indépendante \cite{team_variables_2020} et dont on cherche la théorie l'expliquant. \cite{noauthor_variable_nodate}.\\
+
+
+
+
+
+Dans le cadre de notre projet la variable indépendante est le nombre de spires et celles dépendantes sont la mutuelle et la résistance dont on cherche à modéliser la dépendance à la variation du nombre de spires par un polynôme.\\
+
+
+\label{retour graphes R et M^2}
+
+Il est important de noter que la mutuelle se trouve dans la formule du rendement sous une forme mise au carré. Pour éviter de mettre un polynôme au carré et donc pour gagner en précision, les résultats de la mutuelle furent mis préalablement au carré avant d'y trouver la régression. De surcroît, $M$ qui sera mise au carré est laissé en $\mu$H car $\omega$ est aussi mise au carré. En effet, mise au carré, $\omega$ est de l'ordre de grandeur de 10\textsuperscript{12} tandis que M\textsuperscript{2} est de l'ordre de 10\textsuperscript{-12}. Multipliées ensemble, ces deux données neutralisent leur ordres de grandeur, il est dès lors plus aisé de travailler avec des valeur d'ordre de grandeur 1.\\
+
+Le programme Matlab permet de définir des régressions polynomiales d'ordres allant de 1 à 10. Nous ne pouvons cependant pas utiliser de modèle excessivement fidèle à la position des points dans le nuage étant donné la nature expérimentale des données sujette à l'erreur sinon on tomberait dans ce qu'on appelle l'overfitting. Ceci se produit lorsqu'un modèle tend à décrire le bruit dans les données plutôt que la relation entre les variables.\cite{michel_regression_2020} Ceci rend le modèle inutile pour extrapoler des données situées en dehors des valeurs obtenues expérimentalement.\\
+
+Il a donc fallu être vigilant lors du choix de notre modèle de régression car les données mesurées étaient contraintes par de nombreux facteurs comme l'erreur relative des LR mètres (3\% pour l'inductance, inconnue pour la résistance) ou la manipulation des bobines durant les tests. En effet la position de notre bobine secondaire sur la bobine primaire influe sur la valeur de l'inducatnce mutuelle et la qualité du contact éléctrique influe sur toutes les mesures en général. C'est suivant ces critères que nous avons choisi de modéliser les données par un polynôme du troisième degré car il semble adhèrer le mieux au nuage de points sans être influencé par les points déviant trop fortement de la distribution générale. \\
+
+Aux figures \ref{graphe de R(N)} et \ref{graphe de M^2(N)}, on retrouve respectivement les graphes de $R(N)$ et $M\textsuperscript{2}(N)$. Il est important de noter que par souci de clarté du graphique, la fonction $M\textsuperscript{2}$ a été divisée par 10 afin de l'étirer horizontalement. Ainsi les vraies valeurs recherchées sont 
+égales à dix fois les résultats affichés en ordonnée.
+
+\begin{figure}[h]
+    \centering
+    \caption{Graphe de la résistance ($R$) en fonction du nombre de spires ($N$)}
+    \includegraphics[width=8cm]{Rendement/R(N).png}\\
+    \label{graphe de R(N)}
+    %\legend{Ordonnée : Résistance ($R$)\\ Abscisse : Nombre de spires ($N$)}
+\end{figure} 
+
+\begin{figure}[h]
+    \centering
+    \caption{Graphe de la mutuelle mise au carré ($M\textsuperscript{2}$) en fonction du nombre de spires ($N$)}
+    \includegraphics[width=8cm]{Rendement/M(N).png}\\
+    \label{graphe de M^2(N)}
+    \legend{Ordonnée : Inductance mutuelle ($M\textsuperscript{2}*10^{-1}$)\\ Abscisse : Nombre de spires ($N$)}
+\end{figure} 
+
+
+Grâce à Matlab, on retrouve les expressions suivantes :
+\begin{align}
+    R_{2}(N)=0.0001107N^{3} - 0.00499N^{2} + 0.2093N - 0.2019\\
+    M^{2}(N)=0.001034N^{3} + 0.09877N^{2} - 0.7703N - 1.24
+\end{align}
+
+Si l'on injecte les deux polynômes ci-dessus dans l'expression du rendement de puissance, on obtient:
+
+\begin{equation}
+    \eta(R_{2}(N),M^{2}(N)) = \frac{R_{C}\omega^{2}M^{2}(N)}{(R_{2}(N) + R_{C})(R_{1}(R_{2}(N) + R_{C}) + \omega^{2}M^{2}(N))}\times 100
+\end{equation}
+
+On a remplacé ensuite les constantes $R_{C}$, $\omega$ et $R_{1}$ par leur valeurs numériques respectives et les fonctions $M^2(N)$ et $R_{2}(N)$ par leurs polynômes respectifs. La fonction $M^2(N)$ renvoie un résultat en ($\mu$H)\textsuperscript{2} qu'on convertit en H\textsuperscript{2} en remplaçant le préfixe $\mu$\textsuperscript{2} par $10^{-12}$ qui viendra se simplifier par la multiplication avec $\omega$\textsuperscript{2} comme mentionné précédamment. Après avoir effectué ces substitutions on obtient la fonction $\eta(N)$ telle qu'on peut la retrouver à la figure \ref{polynôme} dans laquelle  $x = N$.
+
+
+\begin{figure}
+    \centering
+    \label{polynôme}
+    \caption{Formule théorique finale et simplifiée}
+    \includegraphics[width=15cm]{Rendement/rendement polynome.png}
+\end{figure}
+
+A la figure \ref{r(N)} on retrouve le graphe obtenu en portant l'expression ci-dessus du rendement dépendant de la variable $N$ uniquement. En dérivant la fonction puis en annulant la dérivée on arrive à trouver un rendement maximum de 46\% pour un maximant de 45 spires.\\
+
+
+Il est cependant intéressant de remarquer que ce rendement ne reflète pas exactement la réalité car il passe visiblement par des valeurs négatives, ce qui évidemment physiquement impossible. La raison pour cela est que les graphes de $R(N)$ et de $M^{2}(N)$ passent également par des valeurs négatives. La raison pour laquelle ces deux derniers sont érronnés est très probablement due au manque de mesures pour les valeurs de N inférieures à 20 spires ce qui fait qu'il y a trop peu de points pour influencer la courbe et pour la forcer à rester dans le positif. Si plus de tests avaient été menés pour ces valeurs en particulier, on aurait eu un rendement aux allures plus correctes pour les valeurs proches de 0.\\
+
+\begin{figure}
+    \centering
+    \caption{Graphe du rendement $(\eta)$ en fonction du nombre de spires (N)}
+    \includegraphics[width=14cm]{Rendement/Rendement en fonction de N.jpg}
+    \label{r(N)}
+    \legend{Ordonnée : Rendement $(\eta)$\\ Abscisse : Nombre de spires (N)}
+\end{figure}
+
+\section{Démodulation du signal} \label{Démodulation du signal}
+
+\subsection{Qu'est-ce que la modulation ?}
+
+Dans un implant cochléaire, l'énergie nécessaire au bon fonctionnement de la partie interne ainsi que l'information contenant le son sont transmises par un lien inductif du primaire au secondaire (cf. \ref{Induction}). Cependant, l'induction fonctionne avec une fréquence de 300kHz \cite{ecole_polytechnique_de_bruxelles_guide_neutral_link_2022}, là où l'oreille humaine ne perçoit que les sons d'une fréquence comprise entre 20 et 20.000Hz \cite{fréquence_perçue}.  C'est un problème, car essayer de transmettre directement le son tel quel ne fonctionnera pas. Il faut donc moduler le signal, et l'amener à la fréquence de 300kHz. Avant de détailler ce qu'est la démodulation, il faut comprendre comment fonctionne cette modulation. \\
+Il existe deux types de modulation de signal. Il est donc crucial de savoir laquelle est utilisée dans le sound processor afin de pouvoir la démoduler. La première est une modulation d’amplitude, ou AM, qui consiste en une variation d’amplitude d’un signal porteur haute fréquence en fonction d’un signal d’origine appelé modulant. La deuxième est la modulation de fréquence, ou FM, qui fait directement varier la fréquence du signal d’origine. Dans ce projet, c’est la modulation d’amplitude qui est utilisée pour faire passer le signal grâce au lien inductif. 
+
+
+\subsection{Modulation AM} \label{modulation am}
+
+Les points \ref{modulation am}, \ref{demodulation am}, et \ref{detecteur d'enveloppe théorique}, sont basés sur les travaux de \cite{le_goff_modulation_1995}. Cela n'est précisé qu'ici, pour éviter de trop nombreuses répétitions.\\
+
+Pour mieux comprendre le fonctionnement de la modulation AM, il faut se pencher sur les équations et les graphes décrivant cette modulation.\\
+Soient le signal modulant $e$ et la porteuse $p$ d'équations :
+\begin{equation}
+    e = Ecos(\omega t)
+    \qquad
+    p = Pcos(\Omega t)
+\end{equation}
+Où $E$ et $\omega$ sont respectivement l'amplitude et la fréquence du signal modulant, et $P$ et $\Omega$ l'amplitude et la fréquence de la porteuse.\\
+Il faut dans un premier temps rajouter une composante continue $U_0$ à la modulante.
+\begin{equation}
+    e' = Ecos(\omega t) + U_0
+\end{equation}
+Ensuite, à une constante $k$ près, la modulante est multipliée par la porteuse, et le signal $s_1$ est trouvé. Après développement, la relation devient :
+\begin{align}
+    s_1 &= kpe'&\\
+    &= A(1 + mcos(\omega t))cos(\Omega t)
+\end{align}
+Où
+\begin{equation}
+    A = kPU_0 \qquad et\qquad m = \frac{E}{U_0}
+\end{equation}
+Avec $m$ appelé le taux de modulation.
+Sur la figure \ref{graphes des équations}, on retrouve les graphes des trois ondes.
+
+\begin{figure}
+    \centering
+    \caption{Graphe des ondes porteuse (vert), modulante (mauve), et modulée (noire)}
+    \includegraphics[width=7cm]{Démodulation/Equations demo.png}\\
+    \label{graphes des équations}
+    \legend{Ordonnée : tension (V)\\ Abscisse : temps (s)}
+\end{figure} 
+
+
+
+
+
+
+\subsection{Démodulation AM} \label{demodulation am}
+%Dans un premier temps, pour démoduler un tel signal, il faut un taux de modulation $m$ inférieur à 1. En effet, s'il était supérieur, ce serait un cas de surmodulation, qui est un cas plus difficile à démoduler.
+%Dans ce projet, $m$ est toujours inférieur à 1. A la figure \ref{taux modulation} se trouvent les graphes de la tension en fonction du temps de l'onde lorsque le taux de modulation $m$ est supérieur à 1 (x négatifs) et inférieur à 1 (x positifs).
+
+%\begin{figure}
+    %\centering
+    %\caption{Onde modulée avec un taux de modulation $m$ supérieur à 1 (x négatifs) et inférieur à 1 (x positifs)}
+    %\includegraphics[width=9cm]{Démodulation/taux de modulation.png}\\
+    %\label{taux modulation}
+    %\legend{Ordonnée : tension (V)\\ Abscisse : temps (s)}
+%\end{figure} 
+
+Il existe deux manières de démoduler un tel signal :  la démodulation synchrone et la démodulation à l'aide d'un détecteur d'enveloppe. C'est la seconde qui a été choisie, de par sa simplicité.
+
+%La première est bien plus complexe à mettre en place que la seconde et a donc été mise de côté. De plus, la démodulation à l'aide d'un détecteur d'enveloppe, aussi appelée démodulateur à diode, fonctionne parfaitement dans ce projet et a donc été choisie.
+
+\subsection{Détecteur d'enveloppe théorique} \label{detecteur d'enveloppe théorique}
+
+Pour retrouver le signal modulant, il va falloir modifier le signal $s_1$ pour qu'il se rapproche le plus possible de celui de base. Pour cela, il va passer dans un filtre, appelé filtre passe-bas \cite{noauthor_filtre_2010}. Un filtre passe-bas est un filtre permettant de laisser passer les signaux de basses fréquences, mais pas ceux à hautes fréquences. Il faut donc choisir une fréquence de coupure, au-delà de laquelle les signaux ne passeront plus. Dans ce projet, cette fréquence de coupure est celle de la fréquence maximum du son percevable par l'oreille humaine, donc 20kHz \cite{fréquence_perçue}.\\
+
+Pour créer un tel filtre, il faut faire passer le courant dans un circuit composé d'une diode $D$, en série avec un condensateur $C_D$, lui même placé en parallèle avec une résistance $R_D$. La résistance n'est là que pour éviter que, lors de la décharge du condensateur, l'intensité ne soit  trop grande, pour ne pas endommager le circuit.\\
+Lorsque la tension du signal modulé est positive, la diode conduit le courant, et permet de charger le condensateur. Lorsque la tension devient négative, la diode ne conduit plus, et le condensateur se décharge. Ainsi, le signal modulé va se rapprocher du modulant, le condensateur évitant que la tension ne redescende brusquement à chaque fois. Le graphe se rapproche alors de celui de la figure \ref{graphe du détecteur d'enveloppe basique}.
+
+\begin{figure} 
+\centering
+\caption{Onde modulée passée dans un filtre passe-bas}
+\includegraphics[width=4cm]{Démodulation/DÃ©tecteur d'enveloppe simple.png}
+\label{graphe du détecteur d'enveloppe basique}
+\legend{Ordonnée : tension (V)\\ Abscisse : temps (s)}
+\end{figure}
+
+%\begin{figure} 
+%\centering
+%\caption{Détecteur d'enveloppe simple}
+%\includegraphics[width=5cm]{Démodulation/circuit rc avec diode.png}
+%\label{détecteur d'enveloppe seul}
+%\end{figure}
+
+Pour permettre la détection, ce circuit doit répondre à certaines conditions. Le temps de charge $\tau_D$ du circuit doit être considéré comme très grand par rapport à la période de la porteuse, et très petit comparé à celle de la modulante.
+
+\begin{equation}
+    \frac{1}{\Omega} \ll \tau_D = R_D C_D \ll \frac{1}{\omega}
+\end{equation}
+
+%Pour un détecteur usuel, il faut ajouter à ce premier circuit RC un second condensateur $C_S$ permettant de se débarasser de la composante continue. Le graphe de la tension en fonction du temps devient celui de la figure \ref{graphe démodulation sans composante continue}.
+
+%\begin{figure}
+%\centering
+%\caption{Détecteur d'enveloppe : ajout d'un second condensateur}
+%\includegraphics[width=5cm]{Démodulation/circuit avec diode et condensateur.png}
+%\label{détecteur d'enveloppe avec Cs}
+%\end{figure}
+
+%\begin{figure}
+    %\centering
+    %\caption{Retrait de la composante continue}
+    %\includegraphics[width=4cm]{Démodulation/DÃ©tecteur d'enveloppe sans composante continue.png}
+    %\label{graphe démodulation sans composante continue}
+    %\legend{Ordonnée : tension (V)\\ Abscisse : temps (s)}
+%\end{figure}
+
+Ce circuit permet de trouver un signal suivant la courbe du signal modulant, quoique peu net. Afin d’améliorer la qualité de ce signal, il suffit d'ajouter un second filtre (donc une nouvelle résistance $R_1$ et un nouveau condensateur $C_1$), afin d’obtenir une meilleure détection. Ce nouveau filtre doit évidemment répondre aux mêmes conditions que précédemment.
+
+%\begin{figure} 
+%\centering
+%\caption{Détecteur d'enveloppe : ajout d'un troisième condensateur et d'une résistance}
+%\includegraphics[width=5cm]{Démodulation/circuit de demodulation complet sans pont de diodes.png}
+%\label{détecteur complet à une diode}
+%\end{figure} 
+
+%A nouveau, ce circuit doit répondre à certaines conditions. Comme précédemment, le temps de charge $\tau_1$ doit être très grand par rapport à la période de la porteuse et très petit comparé à celle de la modulante.
+
+%\begin{equation}
+    %\frac{1}{\Omega} \ll \tau_1 = R_1 C_1 \ll \frac{1}{\omega}
+%\end{equation}
+
+Tout ce circuit forme un démodulateur à diode usuel. En y rajoutant la LED en parallèle (afin qu'elle subisse les variations de la fréquence de la tension), on obtient le circuit secondaire total de la figure \ref{circuit secondaire complet à une diode}.
+
+\begin{figure}
+    \centering
+    \caption{Circuit secondaire avec détecteur d'enveloppe}
+    \includegraphics[width=11cm]{Démodulation/Circuit 2 dÃ©modulation diode led.png}
+    \label{circuit secondaire complet à une diode}
+    \centering
+    \legend{ $L$ : inductance de la bobine secondaire\\$R$ : résistance de la bobine secondaire\\$C$ : condensateur secondaire}
+\end{figure} 
+
+
+\subsection{Adaptation du détecteur d'enveloppe théorique} \label{pont de diode}
+
+%Il reste à savoir où mettre la LED dans ce circuit, si c'est en série ou en parallèle. La mettre en série n'aurait pas beaucoup de sens, les variations de la fréquence de la tension ne s'appliqueraient pas à celle-ci.
+%Il faut donc mettre la LED en parallèle avec la démodulation. 
+%Cependant, une LED a besoin d'une composante continue pour fonctionner, or le condensateur $C_S$ retire justement cette composante continue. Pour assurer le bon fonctionnement de la LED, il faut donc le retirer du détecteur d'enveloppe.
+%On obtient le circuit secondaire total de la figure \ref{circuit secondaire complet à une diode}.
+
+
+
+Un des problèmes de ce circuit est qu'il est ouvert lorsque la tension est négative, puisque la diode ne conduit pas. Pour avoir un meilleur rendement et faire fonctionner le cirucit avec toutes les capacités, il est nécessaire que le circuit reste fermé. Pour cela, il faut remplacer la simple diode par un pont de diodes, ou pont de Graetz. Un pont de diodes permet de laisser le circuit fermé en tout temps, et de redresser le signal. Au  lieu d'ouvrir le circuit lorsque la tension est négative, il va s'appliquer comme une valeur absolue, et on obtient 2 fois plus de crêtes. La figure \ref{Diode et pont de diodes} montre ces différences : dans les x négatifs la tension après être passée par une diode, et dans les x positifs la tension après un pont de Graetz. On voit directement que l'énergie récupérée est bien plus grande avec un pont de diodes, il n'y a pas de phases de tension nulle (ou très brèves). 
+
+\begin{figure}
+    \centering
+    \caption{Onde modulée passant par une simple diode (x négatifs) et par un pont de diodes (x positifs)}
+    \includegraphics[width=8cm]{Démodulation/Onde passÃ©e par diode et pont de diodes.png}
+    \label{Diode et pont de diodes}
+    \legend{Ordonnée : tension (V)\\ Abscisse : temps (s)}
+\end{figure}
+
+
+
+De plus, un pont de Graetz permet d'envoyer en tout temps les électrons dans le même sens (une diode seule a le même fonctionnement mais réduit le rendement, comme dit précédemment). Le courant variable alternatif deviendra un simple courant variable, donc sans valeurs négatives. Le sens du courant ne variera plus, ce qui est important pour le fonctionnement de la LED. La figure \ref{fonctionnement pont de graetz 1} \cite{noauthor_pont_2022} montre le fonctionnement du pont de diodes.
+
+
+
+
+\begin{figure}
+\centering
+\caption{Fonctionnement du pont de Graetz}
+\includegraphics[width=4cm]{Démodulation/pont de diodes 2.png}
+\label{fonctionnement pont de graetz 1}
+\includegraphics[width=4cm]{Démodulation/pont de diodes 1.png}
+\legend{Input = courant variable alternatif\\
+Output = courant variable non alternatif}
+\end{figure}
+
+
+Un pont de Graetz est constitué de 4 diodes, placées d'une certaine manière. Le circuit secondaire devient celui de la figure \ref{circuit secondaire complet avec pont}.\\
+
+\begin{figure}
+\centering
+\caption{Rectification du circuit avec pont de diodes}
+\includegraphics[width=9cm]{Démodulation/Circuit 2 dÃ©modulation pont complÃ¨te.png}
+\label{circuit secondaire complet avec pont}
+\legend{ $L$ : inductance de la bobine secondaire\\$R$ : résistance de la bobine secondaire\\$C$ : condensateur secondaire}
+\end{figure}
+
+
+Afin de pouvoir mettre en pratique et de faire des tests, il reste à calculer les valeurs des différentes résistances et condensateurs. Des résistances de 22$\Omega$, et une grande variété de condensateurs de diverses capacités sont mis à disposition au FabLab. Afin de déterminer quels condensateurs utiliser, il faut reprendre les conditions :
+\begin{equation}
+    \frac{1}{\Omega} \ll \tau_1 = R_1 C_1 \ll \frac{1}{\omega} \qquad et \qquad \frac{1}{\Omega} \ll \tau_D = R_D C_D \ll \frac{1}{\omega}
+\end{equation}
+
+La relation générale devient :
+\begin{align}
+\frac{T_P}{R} << C << \frac{T_M}{R}
+\end{align}
+Avec $T_P$ la période de la porteuse, et $T_M$ celle de la modulante.
+Les résistances valent 22$\Omega$, la fréquence de la porteuse 300kHz, et la fréquence de la modulante varie de 20Hz à 20kHz. Comme le calcul dépend de la période minimale de la modulante, il dépend de la fréquence maximale. Il faut donc prendre 20kHz dans les calculs, pour être sûr que la capacité respecte les conditions peu importe la fréquence. On trouve : 
+\begin{align}
+T_P = 3,33 . 10^{-6}s \qquad et \qquad T_M = 5 . 10^{-5}s\\
+\frac{3,33 . 10^{-6}}{22} << C << \frac{5 . 10^{-5}}{22}\\
+1,51 . 10^{-7}F << C << 2,27 . 10^{-6}F
+\label{valeurs condensateurs}
+\end{align}
+
+
+
+
+\chapter{Prototype}
+\section{Tests et partie pratique}
+
+Pour pouvoir avoir le meilleur rendement possible, il faut le calculer de manière théorique et de manière pratique. 
+
+\subsection{Réalisation du circuit de démodulation}
+
+En se basant sur les calculs théoriques effectués, les condensateurs employés doivent se situer entre 151nF et 2270nF (cf. \ref{valeurs condensateurs}). Les seuls condensateurs disponibles qui vérifient cette condition sont ceux de 330 nF et ceux de 1$\mu$F (1000 nF).\\
+%Lors des premiers tests, le circuit de la figure \ref{circuit secondaire total, avec résistance remplaçant led}\cite{peter_diodes_nodate} a été manipulé avec $R_L$ prenant la place de la LED pour éviter de la griller en cas d'erreur. Au début de la recherche, avoir une seule diode semblait convenir et être suffisant, d'où l'absence du pont de diodes lors des premiers tests. De plus, le condensateur $C_S$ est présent, il ne sera retiré que dans les tests suivants.\\
+%\begin{figure}
+    %\centering
+    %\caption{Circuit de test des condensateurs, avec un oscilloscope branché aux bornes de $R_L$}
+    %\includegraphics[width=11cm]{Démodulation/Premiers tests.png}
+    %\label{circuit secondaire total, avec résistance remplaçant led}
+    %\legend{$C_D$, $C_1$ et $C_S$ : condensateurs}
+%\end{figure}
+Pour choisir les condensateurs, la tension aux bornes d'une résistance $R_L$ (remplaçant la LED dans le circuit \ref{circuit secondaire complet avec pont}, pour éviter de la griller) a été mesurée à l'aide d'un oscilloscope pour regarder lesquels donnaient le rendu le plus lisse (donc le plus proche du modulant).\\
+
+Après les avoir testés, les 330nF se sont avérés être les meilleurs pour les deux condensateurs, $C_D$ et $C_1$. Le rendu sur l'oscilloscope était beaucoup plus lisse, avec moins de perturbations du signal. Les capacités de 330nF ont donc été choisies.\\
+
+%Les tests suivants ont été effectués avec le pont de diodes, et non plus avec une simple diode.\ref{pont de diode}\\
+%Avant de placer la LED dans le circuit, il a fallu se demander s'il fallait la mettre en série avec une résistance (pour éviter de la griller) ou non. Finalement, selon l'équipe du FabLab, le circuit étant composé de suffisamment de résistances, ce n'était pas nécessaire. Avec cette information, le circuit de la figure \ref{circuit secondaire sans Cs} peut être effectué, avec la LED qui a été ajoutée à la place de $R_L$, et le condensateur $C_S$ retiré.
+
+
+%\begin{figure}
+    %\centering
+    %\caption{Circuit final théorique}
+    %\includegraphics[width=9cm]{Démodulation/Circuit 2 dÃ©modulation pont complÃ¨te.png}
+    %\label{circuit secondaire sans Cs}
+%\end{figure}
+Suite à une erreur de branchement, la LED a été montée en série avec $R_D$, comme montré à la figure \ref{circuit secondaire avec erreur}.
+\begin{figure}
+    \centering
+    \caption{Circuit monté dû à une erreur de branchement}
+    \includegraphics[width=8cm]{Démodulation/Erreur.png}
+    \label{circuit secondaire avec erreur}
+\end{figure}
+Malgré cela, la LED s'allumait quand même et clignotait à la fréquence voulue, c'est-à-dire à celle de la modulante. Cette erreur, loin d' avoir été pénalisante, a montré que, visiblement, une bonne partie du circuit n'était pas nécessaire. En faisant le test avec le modèle de nerf auditif (MdNA), la  musique est parfaitement reçue. Après avoir remarqué l'erreur, il a fallu chercher pourquoi cela fonctionnait malgré tout, et s'il fallait garder tous les composants, comme dans la théorie, ou non.\\
+
+Dans un premier temps, l'attention a été portée sur la résistance $R_D$. Si le filtre passe-bas composé de $R_D$ et $C_D$ était isolé, la résistance serait nécessaire, pour éviter d'avoir une tension trop importante dans le circuit en cas de décharge du condensateur. Mais ici, la LED consommant de l'énergie, et agissant comme une résistance, permet de retirer $R_D$.
+%Le circuit obtenu est illustré sur la figure \ref{circuit secondaire sans résistance D}.\\
+%\begin{figure}
+    %\centering
+    %\caption{Circuit secondaire sans $R_D$}
+    %\includegraphics[width=9cm]{Démodulation/C2 sans RD.png}
+    %\label{circuit secondaire sans résistance D}
+%\end{figure}
+Le cas du filtre composé de $R_1$ et de $C_1$ a été examiné par après. La vérification à l'aide du MdNA permet de montrer que son influence sur la qualité du son est en réalité minime, mais qu'il consomme malgré tout une partie de l'énergie donnée. Il influence donc également le rendement. Il a donc été retiré, en considérant que son influence négative était plus grande que celle positive (négligeable). Le circuit devient celui de la figure \ref{circuit secondaire final avec Cd}.
+\begin{figure}
+\centering
+\caption{Circuit secondaire final}
+\includegraphics[width=8cm]{Démodulation/C2 sans filtre.png}
+\label{circuit secondaire final avec Cd}
+\end{figure}
+
+De la démodulation originelle, il ne reste plus que le condensateur $C_D$ (ainsi que le pont de diodes et la LED évidemment). Comme cette erreur a pu le montrer, la présence de $C_D$ n'est en pratique pas nécessaire. Cependant, dans la théorie, il est censé faire office de filtre passe-bas, et donc permettre, à partir du signal modulé, d'extraire une onde proche de la modulante. Mais donc pourquoi le circuit fonctionne-t-il sans ce condensateur ? %L'équipe du FabLab a été à nouveau d'une grande aide. En réalité, n'importe quel objet peut faire office de filtre passe-bas, tout dépend par rapport à quelle fréquence. Chaque objet possède une fréquence de coupure, fréquence à partir de laquelle, si elle est dépassée, la variation ne se fait pas ressentir. Il est logique que tous les objets ne soient pas capables de vibrer à toutes les fréquences. Par exemple, il est impossible de voir lorsqu'une lampe clignote à plus de 50Hz. Cela ne veut pas dire que la fréquence à laquelle elle clignote n'existe pas, mais juste que l'oeil humain n'est pas capable de la percevoir.\\
+La réponse est simple, les LEDs fournies au Fablab ne sont pas capables de clignoter à 300kHz (celles clignotant à cette fréquence étant plus chères), ce qui empêche de discerner la fréquence de la porteuse. C'est pour cela que brancher la LED directement après le pont de diodes fonctionne dans cette situation. En réalité, la fréquence de 300kHz n'a pas été retirée du circuit, mais elle n'est pas dérangeante, elle n'a tout simplement aucune influence visible. %Le circuit secondaire de la figure \ref{circuit secondaire vide} fonctionne donc, et pourrait être considéré comme final.\\
+%\begin{figure}
+    %\centering
+    %\caption{Circuit secondaire fonctionnant}
+    %\includegraphics[width=9cm]{Démodulation/Circuit 2 dÃ©modulation pont led vide.png}
+    %\label{circuit secondaire vide}
+%\end{figure}
+%Cependant, tout cela fonctionne uniquement parce que les LEDs du FabLab sont particulières, dans une autre situation, le signal à 300kHz pourrait être perçu. Pour cela, le condensateur $C_D$ est laissé, comme sur la figure \ref{circuit secondaire final avec Cd}, même si la démodulation fonctionne sans, dans ce cas précis.
+Il a été décidé de laisser la capacité $C_D$, malgré le fait qu'elle ne soit pas nécessaire dans ce cas ici, car avec d'autres LEDs elle serait nécessaire. Le circuit de la figure \ref{circuit secondaire final avec Cd} est donc celui définitif.
+
+
+\subsection{Réalisation des bobines: conception de bobineurs}
+
+La bobine étant un constituant primordial du prototype, il a fallu effectuer de nombreux tests sur de nombreuses bobines en faisant varier leur différents paramètres. Cependant, pour que les résultats des tests soient cohérents et utiles il faut que les bobines aient des dimensions uniformes et standardisées. Concevoir un dispositif permettant de fabriquer des bobines précises à la chaîne fut donc dès le départ une condition sine qua non. Pour y arriver, nous avons utilisé le logiciel de modélisation 3D Fusion 360 ansi que le logiciel PrusaSlicer qui accompagne les imprimantes 3D Prusa du Fablab.\\
+
+Dans un premier temps le bobineur employé était constitué de trois pièces cylindriques telles que représentées à la figure \ref{Cylindres} c'est à dire deux pièces en forme de disque de 2 mm de hauteur pour un diamètre de 35 mm et une pièce intermédiaire de 10 mm de hauteur et 25 mm de diamètre logée entre les deux disques. Les trois pièces sont munies d'un trou au centre permettant de faire passer une longue vis afin de fixer le tout en place avec des écrous.\\
+
+
+\begin{figure}
+\centering
+\caption{Représentation en 3D des cylindres des extrêmités et du cylindre intermédiaire}
+\includegraphics[width=7cm]{screenshots bobineurs/piece bobines pleines.png}
+\includegraphics[width=7cm]{screenshots bobineurs/cylindres plats.png}
+\label{Cylindres}
+\end{figure}
+
+
+Dans un second temps, il a fallu revoir la conception du bobinage et créer un nouveau bobineur plus performant en plus de l'ancien. En effet le premier type de bobineur avait des interstices dans lesquels le fil pouvait pénétrer ce qui rendait le bobinage lent et l'extraction de la bobine du bobineur difficile.\\
+
+Le nouveau bobineur est composé de deux parties qui se séparent au niveau de la mi-hauteur et qui sont maintenues ensemble par une longue vis et des écrous passant par deux disques semblables à ceux utilisés dans le premier type de bobineur. A la figure \ref{Bobineur 2.0} on peut apercevoir le schèma des deux parties constituantes de ce nouveau bobineur.\\
+
+L'avantage de ce nouveau bobineur est que une fois assemblé et resserré la surface utile est dépourvue d'interstices dans lesquels le fil puisse s'engouffrer car la jonction entre les deux pièces est précise et "étanche", et la bobine résultante est bien plus facile à enlever que sur le précédent ce qui résulte en un gain de temps considérable. A la figure \ref{bobineur} on peut voir une photo du nouveau bobineur assemblé et ses constituants.\\
+
+\begin{figure}
+    \centering
+    \includegraphics[width=6cm]{screenshots bobineurs/BPA 1.png}
+    \includegraphics[width=6cm]{screenshots bobineurs/BPA 2.png}
+    \caption{Les deux parties composant le nouveau bobineur.}
+    \label{Bobineur 2.0}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=7cm]{photo bobineur 1.png}
+    \includegraphics[width=7cm]{photo bobineur 2.png}
+    \caption{Le bobineur de type deux et ses constituants}
+    \label{bobineur}
+\end{figure}
+
+
+\subsection{Test des bobines au LR mètre}
+
+À l'aide des bobineurs nouvellement conçus, il a été possible de créer des bobines respectant les dimensions enjointes par le guide (diamètre maximal 3,5cm). Il a fallu ensuite passer à la phase de tests de celles-ci à l'aide des LR mètres mis à disposition au Fablab.\\
+
+La démarche pour utiliser l'appareil est la suivante: il faut faire un premier test avec la capacité standard de 100 nF qui renvoie l'inductance de la bobine. Ensuite, connaissant cette nouvelle donnée, il faut isoler la capacité de la bobine dans la relation ci-dessous en prenant pour fréquence de résonance la fréquence de l'onde porteuse, c'est à dire 300 kHz, et pour l'inductance mesurée.
+
+\begin{equation}
+    f_{0} = \frac{1}{2\pi\sqrt{LC}} 
+\end{equation}
+
+\begin{equation}
+    C = \frac{1}{4{\pi}^2 {f_{0}}^2 L} 
+\end{equation}
+    
+
+La seconde mesure effectuée avec la capacité ainsi trouvée donne la résistance de la bobine.\\
+
+L'utilité du LR mètre ne s'arrête pas là car il est possible de déterminer l'inductance mutuelle sur base de mesures effectuées sur la bobine ciblée. En effet, si l'on branche en série la bobine primaire et la bobine secondaire à tester avec le LR mètre, il est possible de mesurer l'inductance totale des deux bobines. Grâce à l'inductance de la bobine primaire fournie dans le guide, à l'inductance de la bobine secondaire obtenue lors de la mesure individuelle de la bobine secondaire et l'inductance totale obtenue via la mesure du circuit composé des deux bobines, il est possible de calculer l'inductance mutuelle des deux bobines à l'aide de la relation qui suit. Notons qu'il faut prendre la valeur absolue du résultat ainsi obtenu "car une inductance est toujours positive" (avec la formule fournie par les assisstants du FabLab).
+
+\begin{equation}
+M=\lvert \frac{L_{1}+L_{2}-L_{tot}}{2} \rvert
+\end{equation}
+
+
+
+
+
+\section{Rendement pratique}
+
+Afin de produire le meilleur prototype possible, il a fallu optimiser son rendement et donc trouver la meilleure bobine possible. Dans un premier temps à l'aide de formules théoriques et par après vérifier celle-ci en mesurant le rendement de chaque bobine d'une manière pratique. Pour cela, des mesures ont été prise à l'entrée du circuit (au niveau du sound processor) et à la sortie du circuit (au niveau de la LED). Pour pouvoir par la suite, calculer un rapport de puissance qui est le suivant :
+
+\begin{equation}
+    r = \frac{P_{sortie}}{P_{entrée}} x 100
+\end{equation}
+
+Avec : \\
+$r$ : rendement pratique \\ 
+$P_{sortie}$, $P_{entrée}$ : puissance de sortie et d'entrée 
+
+\subsection{Branchements au circuit}
+
+Pour pouvoir calculer ces puissances, la formule utilisée a été la suivante :
+
+\begin{equation}
+    r = \frac{V_{sortie} I_{sortie}}{V_{entrée} I_{entrée}} x 100 
+\end{equation}
+
+Avec :\\
+$V_{sortie}$, $V_{entrée}$ : les tensions aux bornes de la Led et du sound Processor \\
+$I_{sortie}$ , $I_{entrée}$ : les intensitées au bornes de la Led et du sound Processor\\
+
+Cependant, pour pouvoir mesurer les tensions et les intensitées du circuit en fonction de chaque bobine, la Led a été remplacée par une résistance de 22 ohms afin de ne pas l'abîmer. \\
+Deux générateurs ont ensuite été placés dans le circuit, un à l'entrée et l'autre à la sortie. Les branchements ont été faits en parallèle pour calculer les tensions et en série pour calculer les intensitées.\\
+
+Enfin, pour calculer l'intensité et la tension à la sortie du prototype, les tests ont été faits  sans passer par la démodulation. En effet, la tension d'une diode est de 0,7V et étant donné que dans le circuit \ref{circuit secondaire final avec Cd}  il y a un pont de diode (composé de 4 diodes) dont deux diodes s'occupe de l'entrée du courant et les deux autres de la sortie, à chaque fois que l'on passera par la démodulation, il y aura une différence de 1,4V dans nos mesures. Ce que nous avons voulu éviter.
+
+\subsection{Calculs des puissances}
+
+Pour pouvoir avoir des mesures les plus précises possibles, les données ont été mesurées en alternatif et en continue. Voici les formules utilisées (données par les assistants du FabLab):
+
+\begin{minipage}{0.5\linewidth}
+\begin{align} 
+I_{eff} = \sqrt{{I_{ac}}^{2} + {I_{dc}}^{2}}
+\end{align}
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.5\linewidth}
+\begin{align}
+V_{eff} = \sqrt{{V_{ac}}^{2} + {V_{dc}}^{2}}
+\end{align}
+\end{minipage}\\
+
+Avec : \\
+$I_{eff}$, $V_{eff}$ : l'intensitée et la tension efficace \\
+$I_{ac}$, $V_{ac}$ : l'intensité et la tension alternative \\
+$I_{dc}$, $V_{dc}$ : l'intensité et la tension continue \\
+
+Nous arrivons donc au calcul final qui est, pour chaque bobine testée :
+\begin{align}
+    r = \frac{P_{sortie}}{P_{entrée}} x 100 = \frac{V_{eff sortie} I_{eff sortie}}{V_{eff entrée} I_{eff entrée}} x 100
+\end{align}
+
+
+Après avoir calculé les puissances à l'entrée et à la sortie pour chaque bobines, on obtiens le graphe de valeur suivant : 
+
+\begin{center}
+\fbox{\parbox{0.8\linewidth}{\centering
+Graphique de la meilleure bobine non disponible dans l'export local des sources.}}
+\end{center}
+
+Comme on peut le constater, la meilleure bobine selon les résultats pratiques est la bobine de 40 spires avec un diamètre de 0,4.\\
+Après avoir analysé les graphes du rendement pratique et du rendement théorique \ref{r(N)}, il a fallu les comparer. C'est là que l'on peut voir une différence de 10\% entre les deux types de rendements. Cette différence est due à plusieurs approximations faites sur l'entièrté du processus, en commençant par le LR mètre qui donne des valeurs proches mais pas très précises en fonction de la machine utilisée. Il y a eu aussi une approximation faites par Matlab et le fait de passer par plusieurs branchements, pour calculer le rendement pratique, à fait peut-être aussi varier certaine valeurs.\\
+Le choix final a été effectué sur base des résultats pratiques, et donc la bobine de 40 spires fut utilisée. 
+
+
+
+\section{Conception du PCB}
+Le projet EnginHearing étant un projet miniaturisé à l’échelle d’une oreille, nécessite que les éléments de sa conception soient adaptés à la taille de celle-ci. Pour ce faire, il faut réduire le circuit cablé en un circuit imprimé nommé aussi PCB (Printed Circuit Board), cela permettra d’atteindre des dimensions de l’ordre du centimètre. La conception du PCB dans ce projet a été réalisée via KiCad, une application qui permet de dessiner des PCB, lequel étant dans ce cas, celui affiché à la figure \ref{PCB}.\\
+
+Une fois le PCB imprimé, découpé et poncé sur les bords, les composantes électroniques nécessaires ont dû être soudées sur celui-ci pour que le circuit soit complet.\\
+
+Le diamètre du PCB a été choisi en fonction de celui de la bobine, puisque celle-ci a pour diamètre intérieur 24 mm, le PCB mesure 22 mm de diamètre afin de  pouvoir rentrer dans le diamètre intérieur de la bobine.
+\begin{figure}
+    \centering
+    \includegraphics[width=6cm]{Schema PCB.png}
+    \caption{Schèma du PCB dans le programme KiCad}
+    \label{PCB}
+\end{figure}
+
+\section{Assemblage du prototype final et encapsulation}
+
+\subsection{Cadre et assemblage}
+
+Une fois les différentes composantes établies, c'est à dire la bobine et le circuit imprimé, il faut passer à la dernière étape de la fabrication, à savoir l'assemblage de ces derniers en une unité fonctionnelle indivisible qu'est le prototype recherché.\\
+
+Afin de maintenir les composants en place et pour donner de la rigidité à l'assemblage, il faut concevoir un cadre capable d'épouser la forme des composantes et vice versa. A cette fin le programme de modélisation Fusion 360 ainsi que l'imprimante 3D se montrent très efficaces.\\
+
+Nous somme donc partis sur l'idée, inspirée du nouveau bobineur en usage, d'un cadre de forme cylindrique en deux parties separées au niveau de la hauteur ayant pour dimensions celles maximales autorisées dans le cahier des charges à savoir 10 mm de hauteur ainsi que 35 mm de diamètre. Une première partie faisant office de support pour la bobine a un diamètre de 28 mm et le diamètre intérieur des parois de cette première partie  est de 24 mm.\\
+
+Cette partie intérieure creuse possède un mécanisme sur les deux pièces du cadre leur permettant de s'emboîter parfaitement et de rester figées en tirant profit de la liaison fortement dépolie dûe à l'impression 3D qui laisse de nombreuses aspérites. \\
+
+Sur les parois intérieures de chacune des pièces réside une plateforme en forme d'anneau dont la largeur est de 2,5 mm. Ces plateformes sont situées sur une extrémité de la hauteur du prototype et ont pour but de maintenir le PCB en place, horizontal par rapport au reste de l'appareil et proche de l'extrémité de celui-ci. En effet, le protoype devra également être enrobé de silicone donc il est du plus haut interêt que la lumière de LED aie le moins de silicone à parcourir pour être le moins réfractée. Notons aussi la présence d'entailles sur les parois extérieures de la structure conçues pour faire passer aisément les fils de la bobine afin de les relier au PCB.\\ A la figure \ref{frame} on peut voir les deux pièces constituantes du cadre.
+\begin{figure}
+    \centering
+    \includegraphics[width=6cm]{screenshots frame/Piece inferieure cadre.png}
+    \includegraphics[width=6cm]{screenshots frame/Piece superieure cadre.png}
+    \caption{Les deux pièces formant le cadre final du prototype}
+    \label{frame}
+\end{figure}
+
+\subsection{Encapsulation}
+
+Après avoir encastré le PCB entre les deux pièces du cadre et après avoir serrément enroulé la bobine autour de ce dernier et connecté la bobine au PCB il a fallu s'assurer de l'imperméabilité du prototype en l'enrobant d'une couche de silicone.\\
+
+Pour couler le silicone autour du prototype il a fallu imprimer un moule. Nous avons décidé de le constituer de deux pièces, separées le long du diamètre dans ce cas. Ainsi, le décollage du moule se fait de manière bien plus aisée car les frottements entre les parois du moule et le silicone, tous deux adhérents, sont minimisés.\\
+
+Le moule possède également quatre protubérances sur le fond ayant chacune 1 mm de hauteur ainsi que deux éléments guidants verticaux le long de la hauteur de la parois d'une largeur de 1 mm chacune. Ces dispositifs sont mis en place afin de centrer le prototype dans la silicone et afin de garantir une fine couche de silicone également répartie autour du prototype. En effet le moule est conçu pour que ses dimensions internes soient augmentées de 2 mm par rapport à celles du prototype, en d'autres mots, le diamètre interne du moule est de 37 mm et sa hauteur interne de 12 mm, le tout avec des parois épaisses de 1 mm. Les deux pièces du moule sont maintenues en place en rentrant dans un cylindre dont les dimensions intérieures sont égales aux dimensions extérieures.\\
+
+Après avoir coulé le silicone, il a fallu attendre quatre heures pour que la substance sèche totalement et pour pouvoir enfin enlever le produit final du moule On peut apercevoir une photo du produit fini à la figure \ref{photo proto}.\\ 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=6cm]{photo proto.png}
+    \caption{photo du prototype}
+    \label{photo proto}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=6cm]{screenshots moule/Demi moule.png}
+    \includegraphics[width=6cm]{screenshots moule/Moule du moule .png}
+    \caption{Le moule est constitué de deux demi cylindres rentrant parfaitement 
+ dans un cylindre monopièce légerement plus grand pour maintenir le tout en place.}
+    \label{constituants moule}
+\end{figure}
+
+\chapter{Analyse du cycle de vie}
+\section{Definition}
+
+L'analyse du cycle de vie ou ACV est une méthodologie de calcul qui permet de quantifier de manière cumulative, les impacts  environnementaux liés au cycle de vie complet d’un produit, d’un service, d’une fonction. Le cycle de vie comprend l’extraction des matières premières, la fabrication, le transport, la distribution, l’utilisation et les traitements de fin de vie.  \\
+Il s'agit d'une étape cruciale dans la création d'un produit puisqu'elle mesure l'ensemble de l'impact écologique que celui-ci déclenchera. Ces impacts sont issus de la
+base de données Ecoinvent.
+\cite{haelterman_tran-h101-0-202223_2022-23}
+\\Dans le cas de ce projet, l'analyse du cycle de vie permettra de vérifier si les matériaux utilisés sont les meilleurs pour l'environnement.
+
+ \section{Catégories d'impacts}
+
+Les données des impacts des matériaux/processus dans ce projet seront focalisées sur les catégories d’impacts
+suivantes : 
+\\"Le potentiel de réchauffement climatique exprimant la quantité des gaz à effet de serre relachés dans l'atmosphère pour une perspective temporelle de 100 ans." Exprimée en kg.CO2-eq. ("l’équivalence en termes d’impact du CO2 de chaque gaz à effet de serre une
+fois appliqué le facteur de caractérisation.")
+\\"La création de particules fines, causant principalement des maladies respiratoires chez les populations qui les respirent." Exprimée en kg.PM2.5-eq (masse de particules de matières inférieures à 2,5 $\mu$m)
+\\"La raréfaction des ressources minérales exprime la diminution globale de la teneur en minerai dans les sols." Exprimée en  kg.Cu-eq.(quantité restante de cette ressource par rapport au cuivre)
+\\La raréfaction des ressources fossiles, exprime le même procédé mais par rapport au pétrole . Exprimée en kg.oil-eq.
+\\"La consommation d’eau désigne l'eau qui ne sera plus disponible dans le bassin versant d’origine pour l’homme, ni pour les écosystèmes i.e. l’eau qui est rejetée dans un bassin versant différent de celui d’origine, qui est rejetée dans la mer, évaporée ou incorporée dans des produits." Exprimée en $m^3$ d’eau
+\\"Les dommages à la santé humaine, catégorie endpoint, renvoient aux années de vie en bonne santé perdues dans la population humaine." Exprimée en DALY pour Disability Adjusted Life Years
+\\"Les dommages aux écosystèmes renvoient au nombre d’espèces
+perdues intégré dans le temps." Exprimée en species.yr
+\\"Les dommages aux ressources renvoient au potentiel de coût excédentaire absolu pour extraire la ressource, exprimé en dollar américain de l’année 2013." Exprimée en USD2013
+
+"Soit 8 catégories d’impacts, 5 à mi-parcours (‘midpoint’) et 3 en fin de parcours (‘endpoint’). Les unités utilisées résultent de consensus scientifiques et de calculs parfois complexes, leur vulgarisation est donc sensible."
+
+\cite{haelterman_tran-h101-0-202223_2022-23} 
+
+\begin{figure}
+
+    \centering
+    \includegraphics
+[width=18cm]{screenshots bobineurs/cycle de vie/trois.jpg}
+    \caption{Résultats de chaque catégorie d'impacts par matériaux}
+    \label{fig:my_label}
+\end{figure}
+
+\section{Données des matériaux}
+Une fois que les quantités de matériaux utilisés sont mesurées en impacts environnementaux grâce aux unités des différentes catégories d'impact, il suffit de calculer l'impact du prototype en utilisant la proportionnalité d'un kilo de chacune de ses composantes. Il est ensuite possible de visualiser quels sont les composantes qui influencent le plus chaque impact. Les impacts totaux du projet sont donc mis au jour en sommant par impact la valeur obtenue de chaque composante.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=18cm]{screenshots bobineurs/cycle de vie/good.jpg}
+    \caption{Graphes d'impacts materiaux }
+    \label{fig:my_label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=15cm]{screenshots bobineurs/cycle de vie/deux.jpg}
+    \caption{graphes d'impacts des matériaux }
+    \label{fig:my_label}
+\end{figure}
+\subsection{Interprétations graphiques}
+Après une visualisation graphique de chaque impact, il est possible de déterminer quelles sont les composantes du projet les plus nocives et donc de réfléchir à des solutions alternatives pour réduire ces impacts environnementaux.
+\\Le silicone est la matière qui impacte le plus sur le potentiel de réchauffement climatique ,les ressources, l'écosystème et la formation de particules. 
+\\La fibre verre produit le plus d'épuisement de ressources minérales.
+\\La bobine PLA produit le plus d'épuisement de ressources fossiles et de consommation d'eau.
+\\ La fibre de verre du PCB augmente le plus l'épuisement de ressources minérales.
+\\La diode a plus d'impact sur l'épuisement des ressources minérales et sur la santé humaine.
+\\Les  matériaux qui ont le plus d’impact pour ce prototype sont principalement la bobine PLA et le silicone.
+\\En observant les graphiques , il est possible de comparer les données obtenues avec d'autres matériaux qui respecteraient mieux les conditions environnementales. Dans ce projet, cette partie de l'ACV étant déjà réalisée, il est possible cependant de vérifier quels ont été les choix de matériaux. Par exemple, l'argent qui est un bien meilleur conducteur que le cuivre aurait pu être utilisé mais son extraction est bien plus polluante,\cite{noauthor_quel_2021} le choix du cuivre était donc bien meilleur, ayant une conductivité similaire mais moins polluant. 
+ 
+\section{Impact de fin de vie}
+
+"Dans une analyse du cycle de vie dont le système est défini comme allant du berceau à la tombe i.e. de l’extraction des ressources primaires jusqu’à la fin de vie, il convient de prendre en compte le
+traitement de fin de vie appliqué au produit ou système que l’on étudie."
+\cite{haelterman_tran-h101-0-202223_2022-23}
+Dans le cadre de ce projet,les materiaux du prototype pourrait être recyclés.
+Les objets électroniques sont collectés, triés et leurs composants sont séparés par matière: plastique, métaux, etc. Les composants recyclables peuvent ainsi connaître une deuxième vie à travers le recyclage. Parfois les appareils sont revalorisés, et les restes recyclés. Il faut environ 4 à 5 appareils d’un même modèle pour en produire un neuf car souvent seulement quelques composants intacts sont récupérés sur une carcasse d'appareil. \cite{silva_dechets_2019}
+
+\chapter{Fonctionnement de l'équipe}
+\section{SWOT}
+Le SWOT est un acronyme venant de l'anglais, ayant pour composantes : Strenghts, Weaknesses, Opportunities, et Threats.
+En français, cela donne respectivement: Forces, Faiblesses, Opportunitées, et Menaces. L'équipe a réalisé un SWOT lors du premier quadrimestre pour se rendre compte de ses points forts et points faibles et s'améliorer pour la suite. Le premier SWOT de l'équipe 29 se trouve dans les annexes, à la figure \ref{SWOT du premier quadri}.\\
+\label{retour swot}
+
+Après avoir fait le point sur ce tableau, l'équipe a réalisé que, dans l'ensemble, il réside une très bonne entente et une bonne coopération bien que, dans certaines circonstances, ses membres ont des difficultés à communiquer de façon optimale. \\
+Aussi, il a été relevé que beaucoup d'aides sont mises à la disposition de l'équipe (le FabLab, les techniciens...), ce qui aide considérablement à l'avancement du projet.\\
+En conclusion du premier quadrimestre, il reste quelques progrès à réaliser mais, dans l'ensemble, l'équipe 29 est une équipe qui se complète plutôt bien.\\
+
+Après la session de janvier et quelques semaines du Q2, l'équipe 29 a refait un SWOT, pour regarder si certains points avaient été améliorés, et voir globalement les éventuelles différences. Le SWOT du deuxième quadrimestre se trouve à la figure \ref{SWOT du second quadri}.
+
+\begin{figure}[h]
+\caption{SWOT du second quadrimestre}
+\centering
+\includegraphics[width=0.75\textwidth]{Test_Belbin/SWOT Q2.png}
+\label{SWOT du second quadri}
+\end{figure}
+
+On remarque qu'une certaine forme de fatigue se fait ressentir à l'approche de la cloture du projet. Une légère baisse de motivation et de bonne humeur, mais avec toujours une bonne efficacité permettant de bien avancer malgré tout.Il est également intéressant de noter que la défense de mi-parcours ainsi que le feedback allant avec ont été très utiles à l'équipe.
+
+\section{Test Belbin}
+Le test Belbin est un test psychologique mis à disposition des équipes, en plus du SWOT, pour relever les forces et les faiblesses, cette fois-ci individuelles, de chacun.e des membres de l'équipe.\\
+Voici les résultats :
+\begin{itemize}[label=\textbullet, font=\LARGE \color{black}]
+\item Anatole LECOMTE est Promoteur;
+\item Djaouhra AMARA est Concepteur;
+\item Ernest CHAUFOUR est Promoteur;
+\item Gabriel SLANINA est Concepteur;
+\item Gedeon Sylvestre TCHUISSEU est Organisateur;
+\item Oualid ELBOUSTYI est Promoteur et Soutien;
+\item Romane ROBA D'OLIVEIRA est Organisateur;
+\item Yannis SFAKIANAKIS est Soutien et Coordinateur;
+\end{itemize}
+
+Les résultats étaient en général représentatifs de chacun. Mis à part quelques exceptions, ce test était  pratique pour mettre en valeur la personnalité de chacun.e, ainsi que ses atouts et ses faiblesses.\\
+
+
+\chapter{Conclusion}
+Au début du projet, lors du premier quadrimestre, une première phase très théorique a été mise en application. Au sein de celle-ci, le travail a été divisé en deux grosses parties, une première axée sur la résolution du circuit secondaire, afin d'obtenir le meilleur rendement et la meilleure efficacité possibles en fonction des choix des différents composants de ce circuit, et une seconde plutôt sur la démodulation, pour obtenir un son clair à la sortie de notre circuit. \\
+
+Après cette première phase théorique, une série de tests a été lancée, et a été continuée lors du second quadrimestre, afin de confronter la théorie à la pratique, de pouvoir trouver les différentes informations plus compliquées à comprendre en se basant uniquement sur la théorie, et d'adapter notre démarche et nos choix en fonction de ces tests. \\
+
+A la suite de ces deux phases, les apprentissages tirés ont été mis en application afin de créer le meilleur prototype possible, tout en respectant évidemment le cahier des charges. Le prototype trouvé et conçu est fonctionnel, avec un rendement pratique de 37\%. Le son final est clair et sans réelles perturbations, et le dispositif est étanche.\\ 
+
+Le dispositif reste cependant améliorable. Afin d'obtenir un rendement encore meilleur, la bobine pourrait être couplée avec son condensateur parfait, ce qui nécessiterait un éventail de capacités plus grand. Une autre LED pourrait également être utilisée, qui consommerait moins d'énergie. De plus, une série de tests pourrait être lancée afin de comprendre l'impact du condensateur situé dans la démodulation sur le rendement, et d'ainsi trouver un condensateur $C_D$ permettant une bonne démodulation ainsi qu'un bon rendement.\\ 
+
+
+
+\chapter{Annexes}
+\section{Scripts Matlab}
+
+Code du graphe de l'inductance mutuelle.\label{code M^2(N)}
+\begin{lstlisting}[style=Matlab-editor]
+X = [0,20,25,30,35,40,45,50,55,60];
+Y = [0,4^2*10-1 , 9.25^2*10-1 , 9.3^2*10-1 , 9.44^2*10-1 , 15.35^2*10-1 , 16.5^2*10-1 , 18.8^2*10-1 , 19.03^2*10-1 , 23.7^2*10-1]; %M en uH
+
+plot(X, Y), xlabel('N'), ylabel('M^2(uH)*10^1'), title('Inductance mutuelle au carre en fonction de N'),
+grid on, axis equal;
+\end{lstlisting}
+
+Code du graphe de la résistance.\label{code R(N)}
+\begin{lstlisting}[style=Matlab-editor]
+X = [0, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+Z = [0, 1.5, 3.5, 6.24, 6.5, 6.65, 8.6, 13, 12.1, 19.62]; %R en ohm
+
+plot(X, Z), xlabel('N'), ylabel('R (ohm)'), title('Resistance en fonction de N'),
+grid on, axis equal;
+\end{lstlisting}
+Retour à la lecture de la partie sur les graphes matlab : \ref{retour graphes R et M^2}
+
+
+
+
+
+
+
+
+\section*{SWOT du premier quadrimestre}
+
+\begin{figure}[h]
+\caption{SWOT du premier quadrimestre }
+\centering
+\includegraphics[width=0.9\textwidth]{Test_Belbin/SWOT.png}
+\label{SWOT du premier quadri}
+\end{figure}
+Retour à la lecture de la partie sur le SWOT : \ref{retour swot}
+
+
+
+
+
+%Bibliography
+
+
+%\bibliography{biblio} 
+
+\nocite{*}
+\printbibliography[type=article,title=Bibliographie]
+
+
+
+
+
+
+\end{document}
+
